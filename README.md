@@ -76,7 +76,7 @@ Click the identity / fingerprint buttons to switch them. The address bar accepts
 |---|---|---|
 | `muPreview.python` | `""` | Path to a Python interpreter with `Micron2HTML` installed. Empty = use the extension's bundled `.venv`. |
 | `muPreview.useProjectVenv` | `true` | Before running a shebang `.mu` script, search upward from its folder for a `.venv`/`venv` and prepend its `bin`/`Scripts` to `PATH`, so the script's own project dependencies are importable. |
-| `muPreview.executeShebang` | `true` | Run executable `.mu` files (those starting with `#!`) and render their stdout. Disable to render the file contents as static micron source instead. |
+| `muPreview.executeShebang` | `true` | Run executable `.mu` files (those starting with a shebang such as `#!/usr/bin/env python3`) and render their stdout. Disable to render the file contents as static micron source instead. |
 | `muPreview.executeTimeoutMs` | `15000` | Timeout for executing a `.mu` script before aborting. Cold renders of map-heavy pages can take several seconds the first time. |
 | `muPreview.slowRenderWarnMs` | `5000` | Show a warning when a render takes longer than this. Set to `0` to disable. |
 | `muPreview.refreshOnSave` | `true` | Re-render the preview whenever the source file is saved. |
@@ -89,7 +89,7 @@ Both `linkId` and `fingerprint` are 32-character hex strings.
 
 Under the hood, each render:
 
-1. Reads the `.mu` file. If it starts with `#!` and `executeShebang` is on, the file is spawned as a child process; otherwise its contents are used directly.
+1. Reads the `.mu` file. If it starts with a shebang (`#!` followed by an absolute interpreter path) and `executeShebang` is on, the file is spawned as a child process; otherwise its contents are used directly. Micron page headers such as `#!c=0` are not shebangs.
 2. Environment variables matching what NomadNet would set on a real link are injected: `link_id` (from active identity), `remote_identity` (from active fingerprint, when toggled on), and `field_<name>` / `var_<name>` for any form fields or URL extras from the current navigation.
 3. The micron source — file contents or script stdout — is piped to `Micron2HTML` for fragment-mode HTML conversion.
 4. The HTML is wrapped in a webview shell with the toolbar, address bar, click interceptor, and the bundled NomadNet stylesheet/font.
