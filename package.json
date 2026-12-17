@@ -6,31 +6,13 @@
   "publisher": "JamesM92",
   "license": "MIT",
   "icon": "resources/icon.png",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/JamesM92/vscode-mu-preview.git"
-  },
-  "bugs": {
-    "url": "https://github.com/JamesM92/vscode-mu-preview/issues"
-  },
+  "repository": { "type": "git", "url": "https://github.com/JamesM92/vscode-mu-preview.git" },
+  "bugs": { "url": "https://github.com/JamesM92/vscode-mu-preview/issues" },
   "homepage": "https://github.com/JamesM92/vscode-mu-preview#readme",
   "qna": "https://github.com/JamesM92/vscode-mu-preview/issues",
-  "engines": {
-    "vscode": "^1.85.0"
-  },
-  "categories": [
-    "Other",
-    "Visualization"
-  ],
-  "keywords": [
-    "micron",
-    "nomadnet",
-    "reticulum",
-    "lxmf",
-    "meshchat",
-    "preview",
-    "mu"
-  ],
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Visualization"],
+  "keywords": ["micron", "nomadnet", "reticulum", "lxmf", "meshchat", "preview", "mu"],
   "main": "./out/extension.js",
   "activationEvents": [
     "onLanguage:micron"
@@ -39,13 +21,8 @@
     "languages": [
       {
         "id": "micron",
-        "aliases": [
-          "Micron",
-          "Nomadnet Micron"
-        ],
-        "extensions": [
-          ".mu"
-        ]
+        "aliases": ["Micron", "Nomadnet Micron"],
+        "extensions": [".mu"]
       }
     ],
     "commands": [
@@ -111,33 +88,14 @@
         }
       ],
       "commandPalette": [
-        {
-          "command": "muPreview.open"
-        },
-        {
-          "command": "muPreview.refresh",
-          "when": "muPreview.active"
-        },
-        {
-          "command": "muPreview.back",
-          "when": "muPreview.active"
-        },
-        {
-          "command": "muPreview.toggleRaw",
-          "when": "muPreview.active"
-        },
-        {
-          "command": "muPreview.switchIdentity"
-        },
-        {
-          "command": "muPreview.fingerprintAction"
-        },
-        {
-          "command": "muPreview.toggleFingerprint"
-        },
-        {
-          "command": "muPreview.switchFingerprint"
-        }
+        { "command": "muPreview.open" },
+        { "command": "muPreview.refresh",   "when": "muPreview.active" },
+        { "command": "muPreview.back",      "when": "muPreview.active" },
+        { "command": "muPreview.toggleRaw", "when": "muPreview.active" },
+        { "command": "muPreview.switchIdentity" },
+        { "command": "muPreview.fingerprintAction" },
+        { "command": "muPreview.toggleFingerprint" },
+        { "command": "muPreview.switchFingerprint" }
       ]
     },
     "keybindings": [
@@ -186,10 +144,7 @@
           "description": "LXMF identities (link_ids) the preview can spawn .mu scripts as. Each entry sets the link_id env var that nomadnet would normally provide. Leave empty to use the built-in defaults (Anonymous, Tester Alice, Tester Bob). For the persistent remote_identity hash, use muPreview.fingerprints instead.",
           "items": {
             "type": "object",
-            "required": [
-              "name",
-              "linkId"
-            ],
+            "required": ["name", "linkId"],
             "properties": {
               "name": {
                 "type": "string",
@@ -209,10 +164,7 @@
           "description": "LXMF fingerprints (remote_identity hashes) the preview can present as. Each entry has a nickname for display and a 32-char hex fingerprint. Active only when the fingerprint toggle is on. Leave empty to use the built-in defaults that mirror the demo forum seed (admins / mods / regulars across active / suspended / banned).",
           "items": {
             "type": "object",
-            "required": [
-              "nickname",
-              "fingerprint"
-            ],
+            "required": ["nickname", "fingerprint"],
             "properties": {
               "nickname": {
                 "type": "string",
