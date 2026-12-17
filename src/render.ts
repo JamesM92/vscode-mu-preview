@@ -6,7 +6,10 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 import type { Identity } from './identity';
 
-const SHEBANG = '#!';
+// A shebang is `#!` followed by an absolute interpreter path. Matching on
+// `#!` alone would also catch micron page headers (`#!c=0`, `#!bg=222`,
+// `#!fg=ddd`), which belong to static pages and must not be executed.
+const SHEBANG = /^#![ \t]*\//;
 
 export interface MicronRender {
   fragment: string;     // body HTML from `micron2html --fragment`
@@ -45,7 +48,7 @@ export async function getMicronSource(
   const executeShebang = cfg.get<boolean>('executeShebang', true);
   const timeoutMs = cfg.get<number>('executeTimeoutMs', 5000);
   const raw = await fs.readFile(filePath, 'utf8');
-  const hasShebang = raw.startsWith(SHEBANG);
+  const hasShebang = SHEBANG.test(raw);
   return hasShebang && executeShebang
     ? executeMu(filePath, timeoutMs, identity, fingerprint, fields)
     : raw;

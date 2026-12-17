@@ -4,6 +4,11 @@ All notable changes to the **Micron (.mu) Preview** extension are documented her
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Static pages beginning with a micron page header (`#!c=0`, `#!bg=...`, `#!fg=...`) are no longer mistaken for shebang scripts and executed. A file is now only executed when `#!` is followed by an absolute interpreter path. ([#16](https://github.com/JamesM92/vscode-mu-preview/issues/16))
+
 ## [0.2.2] - 2026-07-28
 
 ### Fixed
